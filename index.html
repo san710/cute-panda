@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cute Panda Game</title>
+  <style>
+    :root {
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      --bg: #fff8f2; 
+      --card: #fff; 
+      --accent: #ff7aa2; 
+      --muted: #6b6b6b;
+      --radius: 22px; 
+      --glass: rgba(255,255,255,0.7);
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7, #fad0c4);
+    }
+    .container {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+    }
+    img {
+      max-width: 250px;
+      border-radius: 16px;
+      margin-bottom: 1rem;
+    }
+    h2 {
+      font-size: 1.4rem;
+      color: #ff4d79;
+      margin-bottom: 1rem;
+    }
+    #subtext {
+    font-size: 0.9rem;   /* smaller than main text */
+    color: #555;         /* softer gray */
+    margin-top: -0.5rem; /* closer to main text */
+    }
+    .buttons button {
+      margin: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .buttons button:hover {
+      transform: scale(1.1);
+    }
+    .yes {
+      background: linear-gradient(90deg, #ff9ab3, #ff6ea1, #ffcc70);
+      color: white;
+    }
+    .no {
+      background: linear-gradient(90deg, #a18cd1, #fbc2eb);
+      color: white;
+    }
+  </style>
+</head>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<body>
+  <div class="container">
+    <img id="panda" src="" alt="Cute panda" />
+    <h2 id="text"></h2>
+    <p id="subtext"></p>
+    <div class="buttons">
+      <button id="yesBtn" class="yes">Yes</button>
+      <button id="noBtn" class="no">No</button>
+    </div>
+  </div>
+  <script>
+    const nodes = {
+      start: {
+        text: 'Baby do you love me ?',
+        subtext: 'Think carefully before answering 💕',
+        panda: 'https://media.giphy.com/media/8XwtXLnEKbaBwm25Bt/giphy.gif', 
+        yes: 'askWant',
+        no: 'sad1'
+      },
+      askWant: {
+        text: 'Do you want me ?',
+        subtext: 'Yes ta maar na Monaa😟',
+        panda: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdGI3MnZzajFwdnRzMHBtMnJtdnhpOHBqb3ZheWNpYTN2eHdhcDNhbCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/CCgFT3eoyTfRpLpro9/giphy.gif', 
+        yes: 'loveYes',
+        no: 'sad2'
+      },
+      sad1: {
+        text: '😭 Nahiiii, yeh mujhe kabool nahiiii',
+        subtext:'Phir se socho meri jaan😊',
+        panda:'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNGF6M3dzN3luc2UzbHg5dG1rNzQxcnZvNHk2dGo0NHlpMTl0aDZzdCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/W4RizlO6qZWQRYw9mb/giphy.gif',
+        yes: 'start',
+        no: 'repeat1'
+      },
+      sad2: {
+        text: '😢 Please baby... ek baar aur socho?',
+        subtext:'Ghoti bekiye debo Monaaa😪',
+        panda: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExeXh1ZjdhMjJnaWphYXNxcG5lZmFlbHR1aHp2OXJkMWNxZzdwaDl5bCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/jt7boyu1KIqCKxme6b/giphy.gif',
+        yes: 'loveYes',
+        no: 'repeat2'
+      },
+      loveYes: {
+        text: '💓 Do you need me?💓',
+        subtext:'I know you do Monaa😋',
+        panda: 'https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3YXIzMWw5bzByaDh1MmU1NTdjZXd1bnFmOTNsZmliYXBpZmRqMjVzMCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/evCPQk1auQyRwpelDr/giphy.gifhttps://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3YXIzMWw5bzByaDh1MmU1NTdjZXd1bnFmOTNsZmliYXBpZmRqMjVzMCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/evCPQk1auQyRwpelDr/giphy.gif',
+        yes: 'tease',
+        no: 'dance'
+      },
+      tease: {
+        text: 'Aaja Baby mere paas😏',
+        subtext:'Right now now now, right now now',
+        panda: 'https://media.giphy.com/media/iCVzZwwE6QNAV2tEE0/giphy.gif',
+        yes: 'game',
+        no: 'repeat2'
+      },
+      dance: {
+        text: '💃 Kab tak jaawani chhupogi rani? Kabhi to meri dulhania banogi?',
+        panda: 'https://media.giphy.com/media/iCVzZwwE6QNAV2tEE0/giphy.gif',
+        yes: 'game',
+        no: 'sad3'
+      },
+      game: {
+        text: 'Ei moner radio jokhon bajte thake haay',
+        subtext:'Ghore te bose ar ki thaka jai🧐',
+        panda: 'https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3YXIzMWw5bzByaDh1MmU1NTdjZXd1bnFmOTNsZmliYXBpZmRqMjVzMCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/Q79EOLsabdLcLlBveL/giphy.gif',
+        yes: 'happyEnd',
+        no: 'sad3'
+      },
+      happyEnd: {
+        text: '🎉 Dil cheez tujhe dedi 💖',
+        panda: 'https://media.giphy.com/media/gdspgdOIV1HxhnxQOH/giphy.gif',
+        restart: true
+      },
+      sad3: {
+        text: 'Kya itna bura hoon main?😔',
+        panda: 'https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif',
+        yes: 'start',
+        no: 'game'
+      },
+      repeat1: {
+        text: '🤔 Ek baar phir se soch lo?',
+        panda: 'https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif',
+        yes: 'start',
+        no: 'start'
+      },
+      repeat2: {
+        text: '🙃 Baby maan bhi jao...',
+        panda: 'https://media.giphy.com/media/3oEduSbSGpGaRX2Vri/giphy.gif',
+        yes: 'loveYes',
+        no: 'tease'
+      }
+    };
+
+    let current = 'start';
+
+    function render() {
+      const node = nodes[current];
+      document.getElementById('text').innerText = node.text;
+      document.getElementById('subtext').innerText = node.subtext || '';
+      document.getElementById('panda').src = node.panda;
+
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+
+      if (node.restart) {
+        // Show only restart button
+        yesBtn.innerText = "🔄 Play Again";
+        noBtn.style.display = "none";
+
+        // 🎉 Trigger confetti when happyEnd loads
+        confetti({
+          particleCount: 200,
+          spread: 90,
+          origin: { y: 0.6 }
+        });
+
+        yesBtn.onclick = () => {
+          current = "start";         // reset game
+          yesBtn.innerText = "Yes";  // restore Yes text
+          noBtn.style.display = "inline-block"; // bring back No button
+          render();
+        };
+      } else {
+        // Normal Yes/No logic
+        yesBtn.innerText = "Yes";
+        noBtn.innerText = "No";
+        noBtn.style.display = "inline-block";
+
+        yesBtn.onclick = () => {
+          if (node.yes) {
+            current = node.yes;
+            render();
+          }
+        };
+        noBtn.onclick = () => {
+          if (node.no) {
+            current = node.no;
+            render();
+          }
+        };
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
